@@ -23,8 +23,8 @@ jobs:
       - name: Update signal server
         shell: bash
         run: |
-          sed -i 's|wss://45.145.12.165:19080/mp/signal|wss://103.236.92.193:19080/mp/signal|g' source/net/net.cfg
-          sed -i 's|wss://45.145.12.165:19080/mp/signal|wss://103.236.92.193:19080/mp/signal|g' source/net/net_config.gd
+          sed -i 's#wss://45.145.12.165:19080/mp/signal#wss://103.236.92.193:19080/mp/signal#g' source/net/net.cfg
+          sed -i 's#wss://45.145.12.165:19080/mp/signal#wss://103.236.92.193:19080/mp/signal#g' source/net/net_config.gd
           echo "Signal server updated"
       - name: Install Godot 4.7.2 and iOS template
         shell: bash
