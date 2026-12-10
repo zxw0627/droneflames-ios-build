@@ -1,0 +1,29 @@
+name: Update Signal Server
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'trigger-build.txt'
+
+jobs:
+  update-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          repository: makkaX2/DroneFlames-PC-Port
+          ref: v0.33.5.55-test
+          path: source
+          
+      - name: Update signal server config
+        run: |
+          cd source
+          # Update net.cfg
+          sed -i 's|wss://45.145.12.165:19080/mp/signal|wss://103.236.92.193:19080/mp/signal|g' net/net.cfg
+          
+          # Update net_config.gd
+          sed -i 's|wss://45.145.12.165:19080/mp/signal|wss://103.236.92.193:19080/mp/signal|g' net/net_config.gd
+          
+          echo "Signal server updated successfully"
+          cat net/net.cfg | grep signal_url
